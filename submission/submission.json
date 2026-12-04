@@ -1,0 +1,32 @@
+{
+  "val_auc": 0.6616221883356507,
+  "platt": [
+    1.0126945723339975,
+    0.05795614645843279
+  ],
+  "val_runs": [
+    "x_xgb",
+    "x_xgb_seed1",
+    "x_xgb_seed2",
+    "x_tabm",
+    "x_tabm_seed1",
+    "x_tabm_seed2",
+    "x_dcn",
+    "x_dcn_seed1",
+    "x_dcn_seed2"
+  ],
+  "test_runs": [
+    "x_xgb",
+    "x_xgb_seed1",
+    "x_xgb_seed2",
+    "x_tabm",
+    "x_tabm_seed1",
+    "x_tabm_seed2",
+    "x_dcn",
+    "x_dcn_seed1",
+    "x_dcn_seed2"
+  ],
+  "val_mean_probability": 0.09614789011038444,
+  "val_ctr": 0.096145,
+  "test_mean_probability": 0.09620568025266756
+}
