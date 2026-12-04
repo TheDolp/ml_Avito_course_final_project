@@ -1,0 +1,31 @@
+{
+  "experiment": "a_no_exposure",
+  "mode": "train",
+  "model": "xgboost",
+  "params": {},
+  "blocks": [
+    "context",
+    "labels",
+    "history",
+    "similarity",
+    "knn"
+  ],
+  "n_features": 165,
+  "best_iteration": 712,
+  "seed": 42,
+  "note": "full set without exposure features",
+  "val_auc": 0.642638021016801,
+  "segments": {
+    "cat_bags": 0.6432430351269383,
+    "cat_chairs": 0.6172681849294341,
+    "cat_lighting": 0.6368224653036446,
+    "cat_sneakers": 0.6390522103522003,
+    "item_cold": 0.6122771284659396,
+    "item_warm": 0.643422228752996,
+    "user_new": 0.6141828310448408,
+    "user_seen": 0.6690146435291688,
+    "history_empty": 0.6187670199153568,
+    "history_present": 0.6497931498660275
+  },
+  "minutes": 0.52
+}

@@ -1,0 +1,51 @@
+{
+  "experiment": "r_tabm_content",
+  "mode": "train",
+  "model": "neural",
+  "params": {
+    "arch": "tabm",
+    "members": 32,
+    "hidden": [
+      384,
+      384,
+      384
+    ],
+    "batch_size": 1024,
+    "dropout": 0.1,
+    "lr": 0.002,
+    "weight_decay": 0.0003,
+    "embedding_decay": 0.0,
+    "grad_clip": 1.0,
+    "bins": 16,
+    "min_count": 10,
+    "use_id": false,
+    "use_content": true,
+    "epochs": 6
+  },
+  "blocks": [
+    "context",
+    "labels",
+    "exposure",
+    "history",
+    "similarity",
+    "knn"
+  ],
+  "n_features": 181,
+  "best_iteration": 3132,
+  "seed": 42,
+  "note": "TabM + projected text and image vectors",
+  "val_auc": 0.6581615383539914,
+  "segments": {
+    "cat_bags": 0.6613711909881067,
+    "cat_chairs": 0.6301839951621091,
+    "cat_lighting": 0.6488389265435857,
+    "cat_sneakers": 0.6556521160049709,
+    "item_cold": 0.6303959851337474,
+    "item_warm": 0.658961050650802,
+    "user_new": 0.6300712181902646,
+    "user_seen": 0.6846242158337691,
+    "history_empty": 0.6323248437768474,
+    "history_present": 0.6703733064110373
+  },
+  "minutes": 2.45
+}

@@ -1,0 +1,33 @@
+{
+  "experiment": "r_simtier_xgb",
+  "mode": "train",
+  "model": "xgboost",
+  "params": {},
+  "blocks": [
+    "context",
+    "labels",
+    "exposure",
+    "history",
+    "similarity",
+    "knn",
+    "simtier"
+  ],
+  "n_features": 213,
+  "best_iteration": 646,
+  "seed": 42,
+  "note": "XGBoost + similarity-tier histograms (SimTier)",
+  "val_auc": 0.6590624277257926,
+  "segments": {
+    "cat_bags": 0.661836849417331,
+    "cat_chairs": 0.6319283317948048,
+    "cat_lighting": 0.651545129907857,
+    "cat_sneakers": 0.6564441314708717,
+    "item_cold": 0.640333268130471,
+    "item_warm": 0.6594082941196447,
+    "user_new": 0.6313810652255887,
+    "user_seen": 0.6853326535886808,
+    "history_empty": 0.6333182864267806,
+    "history_present": 0.6715090344466234
+  },
+  "minutes": 0.74
+}

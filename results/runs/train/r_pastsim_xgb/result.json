@@ -1,0 +1,33 @@
+{
+  "experiment": "r_pastsim_xgb",
+  "mode": "train",
+  "model": "xgboost",
+  "params": {},
+  "blocks": [
+    "context",
+    "labels",
+    "exposure",
+    "history",
+    "similarity",
+    "knn",
+    "past_sim"
+  ],
+  "n_features": 191,
+  "best_iteration": 1369,
+  "seed": 42,
+  "note": "XGBoost + similarity to listings shown/clicked earlier",
+  "val_auc": 0.6601805252691165,
+  "segments": {
+    "cat_bags": 0.663944306238393,
+    "cat_chairs": 0.6325080237498822,
+    "cat_lighting": 0.6527082755300707,
+    "cat_sneakers": 0.6570222038148256,
+    "item_cold": 0.6395421536505453,
+    "item_warm": 0.6606560799477,
+    "user_new": 0.6319796740674386,
+    "user_seen": 0.6866852044798142,
+    "history_empty": 0.6339379303393523,
+    "history_present": 0.6733100962869667
+  },
+  "minutes": 3.56
+}

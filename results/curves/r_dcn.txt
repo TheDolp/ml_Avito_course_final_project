@@ -1,0 +1,12 @@
+step 65 (epoch 0.25) val_auc 0.63628
+step 130 (epoch 0.50) val_auc 0.64844
+step 195 (epoch 0.75) val_auc 0.65095
+step 260 (epoch 1.00) val_auc 0.65379
+step 325 (epoch 1.25) val_auc 0.64787
+step 390 (epoch 1.49) val_auc 0.64536
+step 455 (epoch 1.74) val_auc 0.64622
+step 520 (epoch 1.99) val_auc 0.64710
+step 585 (epoch 2.24) val_auc 0.63895
+step 650 (epoch 2.49) val_auc 0.63312
+step 715 (epoch 2.74) val_auc 0.62972
+step 780 (epoch 2.99) val_auc 0.62860

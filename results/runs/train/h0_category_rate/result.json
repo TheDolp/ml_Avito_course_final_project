@@ -1,0 +1,29 @@
+{
+  "experiment": "h0_category_rate",
+  "mode": "train",
+  "model": "column",
+  "params": {
+    "column": "cat_ctr"
+  },
+  "blocks": [
+    "labels"
+  ],
+  "n_features": 17,
+  "best_iteration": null,
+  "seed": 42,
+  "note": "category prior only",
+  "val_auc": 0.5361905423461107,
+  "segments": {
+    "cat_bags": 0.5,
+    "cat_chairs": 0.5,
+    "cat_lighting": 0.5,
+    "cat_sneakers": 0.5,
+    "item_cold": 0.5128727566140153,
+    "item_warm": 0.5369978274449173,
+    "user_new": 0.5270184133069341,
+    "user_seen": 0.5448759350214537,
+    "history_empty": 0.5281439826917755,
+    "history_present": 0.5299360519740414
+  },
+  "minutes": 0.03
+}

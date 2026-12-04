@@ -1,0 +1,23 @@
+{
+  "experiment": "x_dcn",
+  "mode": "train_val",
+  "model": "neural",
+  "params": {
+    "arch": "dcn",
+    "use_id": false
+  },
+  "blocks": [
+    "context",
+    "labels",
+    "exposure",
+    "history",
+    "similarity",
+    "knn",
+    "past_sim"
+  ],
+  "n_features": 191,
+  "best_iteration": 1003,
+  "seed": 42,
+  "note": "DCN-v2 without item id + past similarity",
+  "minutes": 0.5
+}

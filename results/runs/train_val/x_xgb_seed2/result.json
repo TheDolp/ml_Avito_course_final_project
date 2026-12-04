@@ -1,0 +1,29 @@
+{
+  "experiment": "x_xgb",
+  "mode": "train_val",
+  "model": "xgboost",
+  "params": {
+    "learning_rate": 0.032,
+    "max_depth": 6,
+    "min_child_weight": 176.0,
+    "subsample": 0.88,
+    "colsample_bytree": 0.72,
+    "reg_lambda": 43.0,
+    "reg_alpha": 0.0016,
+    "max_cat_threshold": 119
+  },
+  "blocks": [
+    "context",
+    "labels",
+    "exposure",
+    "history",
+    "similarity",
+    "knn",
+    "past_sim"
+  ],
+  "n_features": 191,
+  "best_iteration": 1143,
+  "seed": 2,
+  "note": "tuned XGBoost + past similarity",
+  "minutes": 0.53
+}

@@ -1,0 +1,7 @@
+cut=2160: 127 rows unchanged without any later or same-minute row
+cut=3427: 90 rows unchanged without any later or same-minute row
+cut=4111: 166 rows unchanged without any later or same-minute row
+hour=24: ['labels', 'past_sim', 'knn', 'labels_day'] unchanged after shuffling current and later labels
+hour=38: ['labels', 'past_sim', 'knn'] unchanged after shuffling current and later labels
+hour=48: ['labels', 'past_sim', 'knn', 'labels_day'] unchanged after shuffling current and later labels
+no look-ahead detected

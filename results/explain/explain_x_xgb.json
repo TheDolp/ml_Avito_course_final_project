@@ -1,0 +1,109 @@
+{
+  "run": "x_xgb",
+  "examples": [
+    {
+      "row_id": "c2d60c8c12ebb50939cc1932f08e4f70",
+      "probability": 0.0054048956371843815,
+      "top": [
+        {
+          "feature": "ui_minutes_since",
+          "value": "2.0",
+          "shap": -1.7554529905319214
+        },
+        {
+          "feature": "si_prior_shows",
+          "value": "1.0",
+          "shap": -0.24125491082668304
+        },
+        {
+          "feature": "ui_shows_30m",
+          "value": "1.0",
+          "shap": -0.1775890290737152
+        },
+        {
+          "feature": "user_ctr",
+          "value": "0.052713025",
+          "shap": -0.1333463042974472
+        },
+        {
+          "feature": "ui_shows_24h",
+          "value": "1.0",
+          "shap": -0.13296028971672058
+        }
+      ]
+    },
+    {
+      "row_id": "fce81b0f2c70d79b677774d2b5812cc9",
+      "probability": 0.08184830099344254,
+      "top": [
+        {
+          "feature": "item_ctr",
+          "value": "0.109387696",
+          "shap": 0.12497536838054657
+        },
+        {
+          "feature": "u_minutes_since",
+          "value": "4.0",
+          "shap": -0.0945868045091629
+        },
+        {
+          "feature": "item_history_share",
+          "value": "0.002232665",
+          "shap": 0.08722882717847824
+        },
+        {
+          "feature": "s_minutes_since",
+          "value": "4.0",
+          "shap": -0.08100423961877823
+        },
+        {
+          "feature": "u_shows_30m",
+          "value": "5.0",
+          "shap": -0.07879072427749634
+        }
+      ]
+    },
+    {
+      "row_id": "bc555665f03539def65abba7d7d8a3fa",
+      "probability": 0.856713593006134,
+      "top": [
+        {
+          "feature": "user_cat_ctr",
+          "value": "0.929739",
+          "shap": 0.7345355153083801
+        },
+        {
+          "feature": "item_ctr",
+          "value": "0.33742738",
+          "shap": 0.7267410755157471
+        },
+        {
+          "feature": "user_ctr",
+          "value": "0.67679936",
+          "shap": 0.43430179357528687
+        },
+        {
+          "feature": "hist_item_views",
+          "value": "30.0",
+          "shap": 0.3114905059337616
+        },
+        {
+          "feature": "ui_labelled_shows",
+          "value": "18.0",
+          "shap": -0.21966241300106049
+        }
+      ]
+    }
+  ],
+  "latency": {
+    "candidates": 20,
+    "dataframe": {
+      "p50_ms": 14.218284981325269,
+      "p99_ms": 19.162105146097005
+    },
+    "encoded_array": {
+      "p50_ms": 1.8143359920941293,
+      "p99_ms": 2.4826223345007676
+    }
+  }
+}

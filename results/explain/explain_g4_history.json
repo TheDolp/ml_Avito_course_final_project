@@ -1,0 +1,109 @@
+{
+  "run": "g4_history",
+  "examples": [
+    {
+      "row_id": "6dd662ea467128529d06c97b6d803f18",
+      "probability": 0.0029231845401227474,
+      "top": [
+        {
+          "feature": "ui_minutes_since",
+          "value": "1.0",
+          "shap": -2.330253839492798
+        },
+        {
+          "feature": "si_prior_shows",
+          "value": "1.0",
+          "shap": -0.3738260269165039
+        },
+        {
+          "feature": "ui_shows_30m",
+          "value": "1.0",
+          "shap": -0.2938424348831177
+        },
+        {
+          "feature": "user_ctr",
+          "value": "0.043199185",
+          "shap": -0.16935476660728455
+        },
+        {
+          "feature": "item_ctr",
+          "value": "0.15199286",
+          "shap": 0.1378580778837204
+        }
+      ]
+    },
+    {
+      "row_id": "866d02887f304412fc6692b028b9a53c",
+      "probability": 0.08158304542303085,
+      "top": [
+        {
+          "feature": "item_ctr",
+          "value": "0.07165109",
+          "shap": -0.14359402656555176
+        },
+        {
+          "feature": "u_minutes_since",
+          "value": "3.0",
+          "shap": -0.1305791288614273
+        },
+        {
+          "feature": "item_history_share",
+          "value": "7.48503e-06",
+          "shap": -0.12337138503789902
+        },
+        {
+          "feature": "item_share_24h",
+          "value": "0.0",
+          "shap": 0.11680924892425537
+        },
+        {
+          "feature": "s_minutes_since",
+          "value": "3.0",
+          "shap": -0.10088767111301422
+        }
+      ]
+    },
+    {
+      "row_id": "bc555665f03539def65abba7d7d8a3fa",
+      "probability": 0.8805230855941772,
+      "top": [
+        {
+          "feature": "user_cat_ctr",
+          "value": "0.929739",
+          "shap": 0.7256230711936951
+        },
+        {
+          "feature": "item_ctr",
+          "value": "0.33742738",
+          "shap": 0.6816370487213135
+        },
+        {
+          "feature": "user_ctr",
+          "value": "0.67679936",
+          "shap": 0.5520187616348267
+        },
+        {
+          "feature": "hist_item_views",
+          "value": "30.0",
+          "shap": 0.514700710773468
+        },
+        {
+          "feature": "ui_clicks",
+          "value": "18.0",
+          "shap": 0.2844313979148865
+        }
+      ]
+    }
+  ],
+  "latency": {
+    "candidates": 20,
+    "dataframe": {
+      "p50_ms": 17.75924244429916,
+      "p99_ms": 23.570033583091572
+    },
+    "encoded_array": {
+      "p50_ms": 4.017829487565905,
+      "p99_ms": 10.319279505638406
+    }
+  }
+}

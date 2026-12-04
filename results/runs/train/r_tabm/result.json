@@ -1,0 +1,51 @@
+{
+  "experiment": "r_tabm",
+  "mode": "train",
+  "model": "neural",
+  "params": {
+    "arch": "tabm",
+    "members": 32,
+    "hidden": [
+      384,
+      384,
+      384
+    ],
+    "batch_size": 1024,
+    "dropout": 0.1,
+    "lr": 0.002,
+    "weight_decay": 0.0003,
+    "embedding_decay": 0.0,
+    "grad_clip": 1.0,
+    "bins": 16,
+    "min_count": 10,
+    "use_id": false,
+    "use_content": false,
+    "epochs": 6
+  },
+  "blocks": [
+    "context",
+    "labels",
+    "exposure",
+    "history",
+    "similarity",
+    "knn"
+  ],
+  "n_features": 181,
+  "best_iteration": 5742,
+  "seed": 42,
+  "note": "TabM: efficient ensemble of MLPs with piecewise-linear embeddings",
+  "val_auc": 0.6595704545827559,
+  "segments": {
+    "cat_bags": 0.6624235598036683,
+    "cat_chairs": 0.632374597445138,
+    "cat_lighting": 0.6499272709327987,
+    "cat_sneakers": 0.657157606212494,
+    "item_cold": 0.633531529659152,
+    "item_warm": 0.660288903576516,
+    "user_new": 0.6307978177255569,
+    "user_seen": 0.6864916186239804,
+    "history_empty": 0.6329598858658485,
+    "history_present": 0.6726609016602556
+  },
+  "minutes": 3.55
+}

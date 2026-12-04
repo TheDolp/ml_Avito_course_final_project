@@ -1,0 +1,36 @@
+{
+  "experiment": "r_mlp",
+  "mode": "train",
+  "model": "neural",
+  "params": {
+    "arch": "mlp",
+    "use_id": false,
+    "use_content": false
+  },
+  "blocks": [
+    "context",
+    "labels",
+    "exposure",
+    "history",
+    "similarity",
+    "knn"
+  ],
+  "n_features": 181,
+  "best_iteration": 1170,
+  "seed": 42,
+  "note": "MLP with piecewise-linear numeric embeddings on the engineered features",
+  "val_auc": 0.6580849704565106,
+  "segments": {
+    "cat_bags": 0.6620577595974102,
+    "cat_chairs": 0.6289372148633449,
+    "cat_lighting": 0.6471962241638471,
+    "cat_sneakers": 0.6557656346754743,
+    "item_cold": 0.635834331752164,
+    "item_warm": 0.6586338180029636,
+    "user_new": 0.6300833169413531,
+    "user_seen": 0.6841740854772154,
+    "history_empty": 0.6319978822889332,
+    "history_present": 0.6702090472735258
+  },
+  "minutes": 0.61
+}

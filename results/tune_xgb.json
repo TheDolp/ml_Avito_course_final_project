@@ -1,0 +1,17 @@
+{
+  "experiment": "r_pastsim_xgb",
+  "tune_auc": 0.6582903548470632,
+  "params": {
+    "learning_rate": 0.03179137748147576,
+    "max_depth": 6,
+    "min_child_weight": 175.9126195071243,
+    "subsample": 0.8815257537583288,
+    "colsample_bytree": 0.7211203604598094,
+    "reg_lambda": 42.84517197724789,
+    "reg_alpha": 0.0015785691116455398,
+    "max_cat_threshold": 119
+  },
+  "rounds": 482,
+  "default_auc": 0.6562768671396013,
+  "trials": 40
+}

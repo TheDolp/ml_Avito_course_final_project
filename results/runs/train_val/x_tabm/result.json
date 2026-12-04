@@ -1,0 +1,39 @@
+{
+  "experiment": "x_tabm",
+  "mode": "train_val",
+  "model": "neural",
+  "params": {
+    "arch": "tabm",
+    "members": 32,
+    "hidden": [
+      384,
+      384,
+      384
+    ],
+    "batch_size": 1024,
+    "dropout": 0.1,
+    "lr": 0.002,
+    "weight_decay": 0.0003,
+    "embedding_decay": 0.0,
+    "grad_clip": 1.0,
+    "bins": 16,
+    "min_count": 10,
+    "use_id": false,
+    "use_content": false,
+    "epochs": 6
+  },
+  "blocks": [
+    "context",
+    "labels",
+    "exposure",
+    "history",
+    "similarity",
+    "knn",
+    "past_sim"
+  ],
+  "n_features": 191,
+  "best_iteration": 6813,
+  "seed": 42,
+  "note": "TabM + past similarity",
+  "minutes": 2.39
+}

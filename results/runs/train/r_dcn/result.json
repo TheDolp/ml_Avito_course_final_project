@@ -1,0 +1,34 @@
+{
+  "experiment": "r_dcn",
+  "mode": "train",
+  "model": "neural",
+  "params": {
+    "arch": "dcn"
+  },
+  "blocks": [
+    "context",
+    "labels",
+    "exposure",
+    "history",
+    "similarity",
+    "knn"
+  ],
+  "n_features": 181,
+  "best_iteration": 260,
+  "seed": 42,
+  "note": "DCN-v2 + item id + content projection",
+  "val_auc": 0.6537863317458321,
+  "segments": {
+    "cat_bags": 0.6559350225887226,
+    "cat_chairs": 0.6256682632004422,
+    "cat_lighting": 0.6464477262582027,
+    "cat_sneakers": 0.6512123027956367,
+    "item_cold": 0.6316610836715733,
+    "item_warm": 0.6545770482768198,
+    "user_new": 0.6267187100212587,
+    "user_seen": 0.6790546549016107,
+    "history_empty": 0.628612932534383,
+    "history_present": 0.6634294896644036
+  },
+  "minutes": 0.5
+}

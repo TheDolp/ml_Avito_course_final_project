@@ -1,0 +1,8 @@
+{
+  "leaky_upper_bound_val_auc": 0.7402633963866294,
+  "future_columns": [
+    "FUTURE_minutes_to_reshow",
+    "FUTURE_session_rows_after"
+  ],
+  "note": "diagnostic only, never used for predictions"
+}

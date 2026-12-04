@@ -1,0 +1,42 @@
+{
+  "experiment": "x_xgb",
+  "mode": "train",
+  "model": "xgboost",
+  "params": {
+    "learning_rate": 0.032,
+    "max_depth": 6,
+    "min_child_weight": 176.0,
+    "subsample": 0.88,
+    "colsample_bytree": 0.72,
+    "reg_lambda": 43.0,
+    "reg_alpha": 0.0016,
+    "max_cat_threshold": 119
+  },
+  "blocks": [
+    "context",
+    "labels",
+    "exposure",
+    "history",
+    "similarity",
+    "knn",
+    "past_sim"
+  ],
+  "n_features": 191,
+  "best_iteration": 1023,
+  "seed": 42,
+  "note": "tuned XGBoost + past similarity",
+  "val_auc": 0.6601928268915419,
+  "segments": {
+    "cat_bags": 0.6640545872091486,
+    "cat_chairs": 0.6318660302025626,
+    "cat_lighting": 0.6535141165306998,
+    "cat_sneakers": 0.6568585828507351,
+    "item_cold": 0.6400963372292043,
+    "item_warm": 0.6606395083383032,
+    "user_new": 0.6322454229210696,
+    "user_seen": 0.6865048766050192,
+    "history_empty": 0.6339817547398384,
+    "history_present": 0.6731320229066707
+  },
+  "minutes": 0.62
+}

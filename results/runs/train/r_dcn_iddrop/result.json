@@ -1,0 +1,35 @@
+{
+  "experiment": "r_dcn_iddrop",
+  "mode": "train",
+  "model": "neural",
+  "params": {
+    "arch": "dcn",
+    "id_dropout": 0.2
+  },
+  "blocks": [
+    "context",
+    "labels",
+    "exposure",
+    "history",
+    "similarity",
+    "knn"
+  ],
+  "n_features": 181,
+  "best_iteration": 260,
+  "seed": 42,
+  "note": "DCN-v2 with item-id dropout",
+  "val_auc": 0.6549494197811807,
+  "segments": {
+    "cat_bags": 0.6572735116971138,
+    "cat_chairs": 0.62768782217253,
+    "cat_lighting": 0.6475412764699419,
+    "cat_sneakers": 0.6524686607495715,
+    "item_cold": 0.6307346936280503,
+    "item_warm": 0.6556423085627062,
+    "user_new": 0.6282639284191041,
+    "user_seen": 0.6800094053428486,
+    "history_empty": 0.6300689510186754,
+    "history_present": 0.6645204144178172
+  },
+  "minutes": 0.61
+}

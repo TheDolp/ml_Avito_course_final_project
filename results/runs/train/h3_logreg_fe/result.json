@@ -1,0 +1,83 @@
+{
+  "experiment": "h3_logreg_fe",
+  "mode": "train",
+  "model": "logreg",
+  "params": {
+    "logit": [
+      "item_ctr",
+      "item_prior_ctr",
+      "user_ctr",
+      "user_cat_ctr",
+      "cat_ctr",
+      "cond_ctr",
+      "reviews_ctr",
+      "knn_text50_ctr"
+    ],
+    "log1p": [
+      "user_n",
+      "ui_shows_24h",
+      "history_count",
+      "seller_reviews",
+      "hist_item_views"
+    ],
+    "columns": [
+      "item_n",
+      "ui_clicks",
+      "user_clicks",
+      "seller_is_pro",
+      "item_share_24h",
+      "item_shows_24h",
+      "hist_subcategory_share",
+      "hist_price_gap_cat",
+      "image_sim_max",
+      "price_gap_subcat"
+    ],
+    "bins": {
+      "ui_minutes_since": [
+        3,
+        6,
+        31
+      ],
+      "u_minutes_since": [
+        3,
+        31,
+        121
+      ],
+      "hist_item_rank": [
+        1,
+        4
+      ]
+    },
+    "onehot": [
+      "category",
+      "condition",
+      "listing_kind"
+    ]
+  },
+  "blocks": [
+    "context",
+    "labels",
+    "exposure",
+    "history",
+    "similarity",
+    "knn"
+  ],
+  "n_features": 181,
+  "best_iteration": 37,
+  "seed": 42,
+  "note": "linear model with CTR transforms and recency bins",
+  "val_auc": 0.6518659758739944,
+  "segments": {
+    "cat_bags": 0.6543518031312994,
+    "cat_chairs": 0.6269950776920358,
+    "cat_lighting": 0.6397655505315416,
+    "cat_sneakers": 0.6495867276422802,
+    "item_cold": 0.625600151596655,
+    "item_warm": 0.6525156310062148,
+    "user_new": 0.6268306539269923,
+    "user_seen": 0.6756396182909753,
+    "history_empty": 0.6267607682156545,
+    "history_present": 0.6616553292940422
+  },
+  "minutes": 0.37
+}

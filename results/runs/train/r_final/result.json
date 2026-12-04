@@ -1,0 +1,35 @@
+{
+  "experiment": "r_final",
+  "mode": "train",
+  "model": "neural",
+  "params": {
+    "arch": "final",
+    "use_id": false
+  },
+  "blocks": [
+    "context",
+    "labels",
+    "exposure",
+    "history",
+    "similarity",
+    "knn"
+  ],
+  "n_features": 181,
+  "best_iteration": 1170,
+  "seed": 42,
+  "note": "FinalMLP-style two gated streams with bilinear fusion",
+  "val_auc": 0.6559309843038799,
+  "segments": {
+    "cat_bags": 0.6589300451367629,
+    "cat_chairs": 0.6292402883246011,
+    "cat_lighting": 0.6454564744114626,
+    "cat_sneakers": 0.6535276767803614,
+    "item_cold": 0.6358426451171206,
+    "item_warm": 0.656399732463906,
+    "user_new": 0.6283799619507614,
+    "user_seen": 0.6816394301599524,
+    "history_empty": 0.6304198475467468,
+    "history_present": 0.6671541192580087
+  },
+  "minutes": 0.85
+}

@@ -1,0 +1,32 @@
+{
+  "experiment": "c_catboost",
+  "mode": "train",
+  "model": "catboost",
+  "params": {},
+  "blocks": [
+    "context",
+    "labels",
+    "exposure",
+    "history",
+    "similarity",
+    "knn"
+  ],
+  "n_features": 181,
+  "best_iteration": 2763,
+  "seed": 42,
+  "note": "CatBoost on the full set",
+  "val_auc": 0.6592024899003921,
+  "segments": {
+    "cat_bags": 0.662320173631099,
+    "cat_chairs": 0.6317290487416942,
+    "cat_lighting": 0.6503170413673178,
+    "cat_sneakers": 0.6563138098182404,
+    "item_cold": 0.6360451611325737,
+    "item_warm": 0.6597690121180313,
+    "user_new": 0.631276942208078,
+    "user_seen": 0.6855097112219007,
+    "history_empty": 0.6328505762955021,
+    "history_present": 0.6722425373222635
+  },
+  "minutes": 8.6
+}

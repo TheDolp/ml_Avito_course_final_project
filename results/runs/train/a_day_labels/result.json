@@ -1,0 +1,32 @@
+{
+  "experiment": "a_day_labels",
+  "mode": "train",
+  "model": "xgboost",
+  "params": {},
+  "blocks": [
+    "context",
+    "labels_day",
+    "exposure",
+    "history",
+    "similarity",
+    "knn"
+  ],
+  "n_features": 181,
+  "best_iteration": 1369,
+  "seed": 42,
+  "note": "label statistics from completed periods only",
+  "val_auc": 0.6589569377390315,
+  "segments": {
+    "cat_bags": 0.6623220580248446,
+    "cat_chairs": 0.6310176792732455,
+    "cat_lighting": 0.6502272211669422,
+    "cat_sneakers": 0.6565300448805461,
+    "item_cold": 0.6369069392146316,
+    "item_warm": 0.6594529687048007,
+    "user_new": 0.6315877493879078,
+    "user_seen": 0.6846104437245979,
+    "history_empty": 0.633334276251474,
+    "history_present": 0.6707122168437585
+  },
+  "minutes": 0.76
+}
