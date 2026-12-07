@@ -1,0 +1,7 @@
+{
+  "load_version": "3.4.1",
+  "training_version": "3.2.0",
+  "prediction_matrix": "DMatrix",
+  "max_abs_diff": 0.0,
+  "mean_abs_diff": 0.0
+}

@@ -1,0 +1,57 @@
+{
+  "experiment": "h2b_logreg_transforms",
+  "mode": "train",
+  "model": "logreg",
+  "params": {
+    "logit": [
+      "item_ctr",
+      "item_prior_ctr",
+      "user_ctr"
+    ],
+    "log1p": [
+      "user_n",
+      "ui_shows_24h",
+      "history_count",
+      "seller_reviews",
+      "hist_item_views"
+    ],
+    "columns": [
+      "ui_clicks",
+      "hist_subcategory_share",
+      "hist_price_gap_cat",
+      "seller_is_pro",
+      "item_share_24h"
+    ],
+    "bins": {
+      "ui_minutes_since": [
+        3,
+        6,
+        31
+      ]
+    }
+  },
+  "blocks": [
+    "context",
+    "labels",
+    "exposure",
+    "history"
+  ],
+  "n_features": 145,
+  "best_iteration": 16,
+  "seed": 42,
+  "note": "h2 features with logits, log counts and recency bins; no new inputs",
+  "val_auc": 0.6475255996493687,
+  "segments": {
+    "cat_bags": 0.64979173787725,
+    "cat_chairs": 0.6208689679561689,
+    "cat_lighting": 0.6361892746730862,
+    "cat_sneakers": 0.6451852576043182,
+    "item_cold": 0.6093150031786396,
+    "item_warm": 0.6486842706211126,
+    "user_new": 0.6205674692051553,
+    "user_seen": 0.6728860072205097,
+    "history_empty": 0.6231101786050022,
+    "history_present": 0.655074730670544
+  },
+  "minutes": 0.08
+}

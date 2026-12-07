@@ -1,0 +1,29 @@
+{
+  "experiment": "h1_item_ctr",
+  "mode": "train",
+  "model": "column",
+  "params": {
+    "column": "item_ctr"
+  },
+  "blocks": [
+    "labels"
+  ],
+  "n_features": 17,
+  "best_iteration": null,
+  "seed": 42,
+  "note": "smoothed item CTR",
+  "val_auc": 0.6037903673517416,
+  "segments": {
+    "cat_bags": 0.6014934389982445,
+    "cat_chairs": 0.5664074593220692,
+    "cat_lighting": 0.5833469802672225,
+    "cat_sneakers": 0.6023114249620838,
+    "item_cold": 0.5434634945474106,
+    "item_warm": 0.605611175431563,
+    "user_new": 0.5959223505557666,
+    "user_seen": 0.6123084202105158,
+    "history_empty": 0.5946725148365859,
+    "history_present": 0.5964927518533928
+  },
+  "minutes": 0.01
+}

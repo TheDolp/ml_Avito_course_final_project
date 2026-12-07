@@ -1,0 +1,32 @@
+{
+  "variant": "day1_only",
+  "train_rows": 273232,
+  "inner_rows": 269481,
+  "rounds": 343,
+  "tune_auc": 0.6461388718380079,
+  "final": {
+    "1.15": {
+      "auc": 0.651361071530766,
+      "logloss": 0.30270856618881226,
+      "rounds": 394
+    }
+  },
+  "seconds": 308.11058891698485,
+  "params": {
+    "objective": "binary:logistic",
+    "eval_metric": "auc",
+    "device": "cpu",
+    "tree_method": "hist",
+    "learning_rate": 0.02,
+    "max_depth": 7,
+    "min_child_weight": 50,
+    "subsample": 0.8,
+    "colsample_bytree": 0.6,
+    "reg_lambda": 5.0,
+    "max_cat_to_onehot": 4,
+    "max_cat_threshold": 64,
+    "seed": 42,
+    "nthread": 6
+  },
+  "n_features": 145
+}

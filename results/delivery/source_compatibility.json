@@ -1,0 +1,20 @@
+{
+  "base": "5a29cb01156035084985e066046279a17dbab8ce",
+  "checked_paths": [
+    "ctr/features",
+    "ctr/data",
+    "ctr/models/neural",
+    "ctr/models/gbdt.py",
+    "ctr/models/simple.py",
+    "ctr/config.py",
+    "ctr/experiments.py",
+    "ctr/train.py",
+    "ctr/finalize.py",
+    "ctr/submit.py",
+    "submission",
+    "requirements.txt",
+    "results/summary.json"
+  ],
+  "changed_files": [],
+  "meaning": "Original ML recipe and original submissions unchanged; does not certify unseen author checkpoints."
+}

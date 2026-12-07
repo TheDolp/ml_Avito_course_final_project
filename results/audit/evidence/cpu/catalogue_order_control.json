@@ -1,0 +1,48 @@
+{
+  "variant": "catalogue_order_control",
+  "auc": 0.6527003443972984,
+  "rounds": 907,
+  "bootstrap": {
+    "delta": -1.649834532568839e-05,
+    "ci_low": -0.00026029160098822447,
+    "ci_high": 0.00021875697705419083,
+    "share_positive": 0.438
+  },
+  "stats": {
+    "unknown_categories": {
+      "category": 0,
+      "subcategory": 0,
+      "product_kind": 0,
+      "clothing_kind": 0,
+      "listing_kind": 0,
+      "sale_kind": 0,
+      "condition_clothing": 0,
+      "condition_furniture": 0,
+      "color": 0,
+      "availability": 0,
+      "shoe_size": 0,
+      "size": 0,
+      "brand": 215,
+      "audience": 0,
+      "shoe_kind_women": 0,
+      "shoe_kind_men": 0,
+      "bag_kind": 0,
+      "material": 0,
+      "product_type": 0,
+      "materials": 107,
+      "lighting_kind": 0,
+      "season": 0,
+      "condition": 0
+    },
+    "changed_numeric_rows": {
+      "price_gap_subcat": 1446744,
+      "price_rank_subcat": 1470419,
+      "price_gap_brand": 1329895,
+      "price_gap_condition": 1443219
+    },
+    "catalogue_items": 129371
+  },
+  "n_features": 145,
+  "same_feature_set": true,
+  "seconds": 412.1941529579926
+}

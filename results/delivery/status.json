@@ -1,0 +1,9 @@
+{
+  "recipe_source_commit": "5a29cb01156035084985e066046279a17dbab8ce",
+  "training_and_feature_code": "unchanged",
+  "synthetic_tests": "7 passed",
+  "author_checkpoints_received": false,
+  "full_ensemble_inference_verified": false,
+  "repeat_model_ablations": "pending author predictions",
+  "corrected_retraining": "cancelled; partial runs excluded from this delivery"
+}

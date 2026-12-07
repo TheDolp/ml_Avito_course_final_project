@@ -1,0 +1,91 @@
+{
+  "experiment": "x_xgb",
+  "mode": "train",
+  "model": "xgboost",
+  "params": {
+    "learning_rate": 0.032,
+    "max_depth": 6,
+    "min_child_weight": 176.0,
+    "subsample": 0.88,
+    "colsample_bytree": 0.72,
+    "reg_lambda": 43.0,
+    "reg_alpha": 0.0016,
+    "max_cat_threshold": 119,
+    "device": "cpu"
+  },
+  "blocks": [
+    "context",
+    "labels",
+    "exposure",
+    "history",
+    "similarity",
+    "knn",
+    "past_sim"
+  ],
+  "n_features": 191,
+  "runtime": {
+    "numpy": "2.4.6",
+    "pandas": "3.0.2",
+    "polars": "2.2.0",
+    "pyarrow": "23.0.1",
+    "scikit-learn": "1.8.0",
+    "xgboost": "3.2.0",
+    "torch": "2.9.1"
+  },
+  "training_code_sha256": "35242344d2b3af3cd8ac56fdfbb7b89b2be5ad7b12fbc21d880803d794566f4a",
+  "feature_signature": "4ebc76418e6aef20f5ae1078312ec5fba367b7b04bcc46b4f110471f2892c072",
+  "drop": [],
+  "model_config": {
+    "name": "xgboost",
+    "params": {
+      "learning_rate": 0.032,
+      "max_depth": 6,
+      "min_child_weight": 176.0,
+      "subsample": 0.88,
+      "colsample_bytree": 0.72,
+      "reg_lambda": 43.0,
+      "reg_alpha": 0.0016,
+      "max_cat_threshold": 119,
+      "device": "cpu"
+    },
+    "num_rounds": 6000,
+    "early_stopping": 150,
+    "seed": 42
+  },
+  "fit_rows": 1072537,
+  "valid_rows": 200000,
+  "effective_params": {
+    "objective": "binary:logistic",
+    "eval_metric": "auc",
+    "device": "cpu",
+    "tree_method": "hist",
+    "learning_rate": 0.032,
+    "max_depth": 6,
+    "min_child_weight": 176.0,
+    "subsample": 0.88,
+    "colsample_bytree": 0.72,
+    "reg_lambda": 43.0,
+    "max_cat_to_onehot": 4,
+    "max_cat_threshold": 119,
+    "seed": 42,
+    "nthread": 6,
+    "reg_alpha": 0.0016
+  },
+  "best_iteration": 882,
+  "seed": 42,
+  "note": "tuned XGBoost + past similarity",
+  "val_auc": 0.6600774877818567,
+  "segments": {
+    "cat_bags": 0.6638503111161738,
+    "cat_chairs": 0.6322322616600665,
+    "cat_lighting": 0.6515186829743291,
+    "cat_sneakers": 0.6571941593704901,
+    "item_cold": 0.6402716514254976,
+    "item_warm": 0.660517485744427,
+    "user_new": 0.6321472065922082,
+    "user_seen": 0.6862705997126439,
+    "history_empty": 0.634121589196277,
+    "history_present": 0.6727886367842435
+  },
+  "minutes": 23.89
+}

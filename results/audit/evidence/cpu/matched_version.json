@@ -1,0 +1,10 @@
+{
+  "fixed_rounds": 200,
+  "new_version": "3.4.1",
+  "new_auc": 0.650525510704332,
+  "xgb32_auc": 0.654817559311512,
+  "new_vs_six_thread_max_diff": 0.0,
+  "new_six_thread_auc": 0.650525510704332,
+  "cross_load_xgb32_max_diff": 0.08920934796333313,
+  "new_vs_xgb32_mean_diff": 0.006098820362240076
+}

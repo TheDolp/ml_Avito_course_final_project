@@ -1,0 +1,357 @@
+{
+  "files": {
+    "train": {
+      "bytes": 150861292,
+      "sha256": "b3b197c5b1b585cb059c923f3a027bcb9ba083b2045e080fa69567d5d84917d0"
+    },
+    "val": {
+      "bytes": 26631127,
+      "sha256": "3865a843241747529c08a7732c3f772b8b4f321026dcbd008da1701620a4cade"
+    },
+    "test": {
+      "bytes": 27025230,
+      "sha256": "a841cd004c037337149ee7170396d6430cded811ec62230bb20c1f8a766493c0"
+    }
+  },
+  "splits": {
+    "train": {
+      "n": 1072537,
+      "unique_rows": 1072537,
+      "ts_min": 0,
+      "ts_max": 2879,
+      "ctr": 0.09503821313390587,
+      "history_empty": 0.6139508473833537
+    },
+    "val": {
+      "n": 200000,
+      "unique_rows": 200000,
+      "ts_min": 2880,
+      "ts_max": 3839,
+      "ctr": 0.096145,
+      "history_empty": 0.646865
+    },
+    "test": {
+      "n": 200000,
+      "unique_rows": 200000,
+      "ts_min": 3840,
+      "ts_max": 4319,
+      "ctr": null,
+      "history_empty": 0.635225
+    }
+  },
+  "overlaps": {
+    "train_val": {
+      "row_id": 0,
+      "request_id": 0,
+      "session_id": 0,
+      "user_id": 49189,
+      "item_id": 36145
+    },
+    "val_test": {
+      "row_id": 0,
+      "request_id": 0,
+      "session_id": 0,
+      "user_id": 15862,
+      "item_id": 24368
+    },
+    "train_test": {
+      "row_id": 0,
+      "request_id": 0,
+      "session_id": 0,
+      "user_id": 44595,
+      "item_id": 36601
+    }
+  },
+  "inner_splits": [
+    {
+      "cut": 1440,
+      "left_rows": 527115,
+      "right_rows": 545422,
+      "shared_sessions": 0,
+      "left_rows_in_shared": 0,
+      "right_rows_in_shared": 0,
+      "shared_requests": 0
+    },
+    {
+      "cut": 1920,
+      "left_rows": 607548,
+      "right_rows": 464989,
+      "shared_sessions": 616,
+      "left_rows_in_shared": 1368,
+      "right_rows_in_shared": 1520,
+      "shared_requests": 0
+    },
+    {
+      "cut": 2160,
+      "left_rows": 700062,
+      "right_rows": 372475,
+      "shared_sessions": 1010,
+      "left_rows_in_shared": 2258,
+      "right_rows_in_shared": 2465,
+      "shared_requests": 0
+    },
+    {
+      "cut": 2400,
+      "left_rows": 803056,
+      "right_rows": 269481,
+      "shared_sessions": 1221,
+      "left_rows_in_shared": 2709,
+      "right_rows_in_shared": 3003,
+      "shared_requests": 0
+    }
+  ],
+  "submissions": {
+    "ensemble9_val": {
+      "n": 200000,
+      "exact_parquet_order": true,
+      "auc": 0.6616221907809581,
+      "logloss": 0.3005215863392812,
+      "brier": 0.08377064431547067,
+      "mean_probability": 0.09614789010965
+    },
+    "ensemble9_test": {
+      "n": 200000,
+      "exact_parquet_order": true
+    },
+    "ensemble2_val": {
+      "n": 200000,
+      "exact_parquet_order": true,
+      "auc": 0.6611650933485362,
+      "logloss": 0.300717475925539,
+      "brier": 0.08384678756631161,
+      "mean_probability": 0.09614950783690002
+    },
+    "ensemble2_test": {
+      "n": 200000,
+      "exact_parquet_order": true
+    }
+  },
+  "ensemble9_vs_2": {
+    "delta": 0.000457097432421838,
+    "ci_low": 0.00010240108209687293,
+    "ci_high": 0.0007946330866178408,
+    "share_positive": 0.997
+  },
+  "segments": {
+    "category_bags": {
+      "n": 56290,
+      "ensemble9": {
+        "auc": 0.6651078933397339,
+        "logloss": 0.32479645183643535,
+        "brier": 0.0927458175527386,
+        "mean_probability": 0.10935739078415349
+      },
+      "ensemble2": {
+        "auc": 0.6647907749325186,
+        "logloss": 0.3250732830173915,
+        "brier": 0.09287148271541187,
+        "mean_probability": 0.1088718359527447
+      }
+    },
+    "category_chairs": {
+      "n": 31404,
+      "ensemble9": {
+        "auc": 0.634400597438949,
+        "logloss": 0.26032631441415083,
+        "brier": 0.06905223789765842,
+        "mean_probability": 0.07614771832728315
+      },
+      "ensemble2": {
+        "auc": 0.633598801782846,
+        "logloss": 0.26048381653003094,
+        "brier": 0.06910189115279565,
+        "mean_probability": 0.07591797218316138
+      }
+    },
+    "category_lighting": {
+      "n": 24498,
+      "ensemble9": {
+        "auc": 0.653259008642004,
+        "logloss": 0.2671386833702223,
+        "brier": 0.07174036795329888,
+        "mean_probability": 0.0799063295828231
+      },
+      "ensemble2": {
+        "auc": 0.6531578621075858,
+        "logloss": 0.2672311999174413,
+        "brier": 0.07178390169479278,
+        "mean_probability": 0.07997540847456935
+      }
+    },
+    "category_sneakers": {
+      "n": 87808,
+      "ensemble9": {
+        "auc": 0.658477269887973,
+        "logloss": 0.3086492569118714,
+        "brier": 0.08663737677651807,
+        "mean_probability": 0.09936409309197339
+      },
+      "ensemble2": {
+        "auc": 0.6578557193847799,
+        "logloss": 0.30883582787641506,
+        "brier": 0.08670034550075571,
+        "mean_probability": 0.09974194112552387
+      }
+    },
+    "cold_item": {
+      "n": 8905,
+      "ensemble9": {
+        "auc": 0.6387119785808597,
+        "logloss": 0.3452560689590906,
+        "brier": 0.09955030957385874,
+        "mean_probability": 0.11350771128691747
+      },
+      "ensemble2": {
+        "auc": 0.6386076336251161,
+        "logloss": 0.34551994752157694,
+        "brier": 0.09967658895037133,
+        "mean_probability": 0.11279491813250983
+      }
+    },
+    "new_user": {
+      "n": 103505,
+      "ensemble9": {
+        "auc": 0.6327595243518751,
+        "logloss": 0.30112074388878446,
+        "brier": 0.08324019932316423,
+        "mean_probability": 0.09209106184841313
+      },
+      "ensemble2": {
+        "auc": 0.6325098041756934,
+        "logloss": 0.3011605347566853,
+        "brier": 0.08325256363803397,
+        "mean_probability": 0.09187976096768273
+      }
+    },
+    "empty_history": {
+      "n": 129373,
+      "ensemble9": {
+        "auc": 0.6353499763146622,
+        "logloss": 0.27631102430853266,
+        "brier": 0.07452629311748327,
+        "mean_probability": 0.08261718728328167
+      },
+      "ensemble2": {
+        "auc": 0.6350312637235583,
+        "logloss": 0.27640244187443075,
+        "brier": 0.07456143063314734,
+        "mean_probability": 0.08276888354131079
+      }
+    },
+    "early_val": {
+      "n": 59562,
+      "ensemble9": {
+        "auc": 0.6628906486087276,
+        "logloss": 0.304655737594713,
+        "brier": 0.08536474182646173,
+        "mean_probability": 0.09837403015563616
+      },
+      "ensemble2": {
+        "auc": 0.662602186522392,
+        "logloss": 0.3047654881301632,
+        "brier": 0.08542129481645042,
+        "mean_probability": 0.09838676162234311
+      }
+    },
+    "late_val": {
+      "n": 140438,
+      "ensemble9": {
+        "auc": 0.6609126621762657,
+        "logloss": 0.2987682267280932,
+        "brier": 0.08309456208737252,
+        "mean_probability": 0.0952037485424173
+      },
+      "ensemble2": {
+        "auc": 0.660381523037668,
+        "logloss": 0.2990006492623009,
+        "brier": 0.08317901388089334,
+        "mean_probability": 0.095200652755166
+      }
+    }
+  },
+  "calibration_protocol": {
+    "cut": 3504,
+    "left_rows": 99709,
+    "right_rows": 100291,
+    "shared_sessions": 736,
+    "left_rows_in_shared": 1592,
+    "right_rows_in_shared": 1610,
+    "shared_requests": 0,
+    "fit_rows_after_purge": 98117,
+    "caveat": "base models selected on full val; logits reconstructed from 8-decimal probabilities"
+  },
+  "calibration": {
+    "ensemble9": {
+      "raw": {
+        "auc": 0.6604220780016413,
+        "logloss": 0.298632573262449,
+        "brier": 0.08302911436052236,
+        "mean_probability": 0.09218924963250967
+      },
+      "platt_early": {
+        "auc": 0.6604220780016413,
+        "logloss": 0.2985859165173575,
+        "brier": 0.08301817618943264,
+        "mean_probability": 0.093910905063685,
+        "logloss_delta_vs_raw": {
+          "delta": -4.665674509148853e-05,
+          "ci_low": -8.605412988766535e-05,
+          "ci_high": -4.5744844874167006e-06
+        }
+      },
+      "isotonic_early": {
+        "auc": 0.6598334313550728,
+        "logloss": 0.29982014671404067,
+        "brier": 0.08300005429454396,
+        "mean_probability": 0.09405297513707825,
+        "logloss_delta_vs_raw": {
+          "delta": 0.0011875734515916462,
+          "ci_low": 0.0001707107548223683,
+          "ci_high": 0.002550367008369702
+        }
+      },
+      "published_full_val_platt": {
+        "auc": 0.6604220780016413,
+        "logloss": 0.2985769588106908,
+        "brier": 0.08301585742140198,
+        "mean_probability": 0.09469445804568705
+      }
+    },
+    "ensemble2": {
+      "raw": {
+        "auc": 0.6597817480120535,
+        "logloss": 0.29891819493673877,
+        "brier": 0.08312644343839237,
+        "mean_probability": 0.09184125578650758
+      },
+      "platt_early": {
+        "auc": 0.6597817480120535,
+        "logloss": 0.2988596984491627,
+        "brier": 0.08311491074759315,
+        "mean_probability": 0.09395523980187229,
+        "logloss_delta_vs_raw": {
+          "delta": -5.849648757609326e-05,
+          "ci_low": -0.00010798371878879533,
+          "ci_high": -7.466198663077471e-06
+        }
+      },
+      "isotonic_early": {
+        "auc": 0.6594263456341084,
+        "logloss": 0.29983851638989095,
+        "brier": 0.08311531123271168,
+        "mean_probability": 0.09408621593107944,
+        "logloss_delta_vs_raw": {
+          "delta": 0.000920321453152135,
+          "ci_low": 9.651611155188189e-06,
+          "ci_high": 0.002091844162681196
+        }
+      },
+      "published_full_val_platt": {
+        "auc": 0.6597817480120535,
+        "logloss": 0.29885218527075,
+        "brier": 0.08311349439636072,
+        "mean_probability": 0.09472330362734444
+      }
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "xgboost": "3.2.0",
+  "rounds": 200,
+  "threads": [
+    2,
+    6
+  ],
+  "max_abs_diff": 0.0,
+  "mean_abs_diff": 0.0
+}

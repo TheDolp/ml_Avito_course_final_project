@@ -1,0 +1,96 @@
+{
+  "experiment": "x_dcn",
+  "mode": "train",
+  "model": "neural",
+  "params": {
+    "arch": "dcn",
+    "use_id": false,
+    "device": "mps"
+  },
+  "blocks": [
+    "context",
+    "labels",
+    "exposure",
+    "history",
+    "similarity",
+    "knn",
+    "past_sim"
+  ],
+  "n_features": 191,
+  "runtime": {
+    "numpy": "2.4.6",
+    "pandas": "3.0.2",
+    "polars": "2.2.0",
+    "pyarrow": "23.0.1",
+    "scikit-learn": "1.8.0",
+    "xgboost": "3.2.0",
+    "torch": "2.9.1"
+  },
+  "training_code_sha256": "35242344d2b3af3cd8ac56fdfbb7b89b2be5ad7b12fbc21d880803d794566f4a",
+  "feature_signature": "4ebc76418e6aef20f5ae1078312ec5fba367b7b04bcc46b4f110471f2892c072",
+  "drop": [],
+  "model_config": {
+    "name": "neural",
+    "params": {
+      "arch": "dcn",
+      "use_id": false,
+      "device": "mps"
+    },
+    "num_rounds": 3000,
+    "early_stopping": 150,
+    "seed": 1
+  },
+  "fit_rows": 1072537,
+  "valid_rows": 200000,
+  "effective_params": {
+    "arch": "dcn",
+    "batch_size": 4096,
+    "lr": 0.001,
+    "weight_decay": 1e-05,
+    "embedding_decay": 0.0001,
+    "epochs": 5,
+    "evals_per_epoch": 4,
+    "patience": 8,
+    "bins": 32,
+    "min_count": 20,
+    "id_min_count": 5,
+    "emb_dim": 8,
+    "ple_width": 8,
+    "content_dim": 32,
+    "hidden": [
+      400,
+      400,
+      200
+    ],
+    "dropout": 0.2,
+    "cross_layers": 3,
+    "cross_rank": 64,
+    "members": 32,
+    "use_id": false,
+    "use_content": true,
+    "use_history": false,
+    "pairwise": 0.0,
+    "id_dropout": 0.0,
+    "grad_clip": 5.0,
+    "cosine": true,
+    "ema_halflife": 0.25,
+    "device": "mps"
+  },
+  "best_iteration": 1040,
+  "seed": 1,
+  "note": "DCN-v2 without item id + past similarity",
+  "val_auc": 0.6596038737362246,
+  "segments": {
+    "cat_bags": 0.6622715748234906,
+    "cat_chairs": 0.6311865419924749,
+    "cat_lighting": 0.6494597180567172,
+    "cat_sneakers": 0.6574717126970643,
+    "item_cold": 0.6330948334881902,
+    "item_warm": 0.6603620153200278,
+    "user_new": 0.6310944412792465,
+    "user_seen": 0.6862273585764004,
+    "history_empty": 0.6339217381913814,
+    "history_present": 0.6716966517997659
+  },
+  "minutes": 2.76
+}

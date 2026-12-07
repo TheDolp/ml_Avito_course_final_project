@@ -1,0 +1,8 @@
+{
+  "affected_train_rows": 87879,
+  "share_train": 0.08193563485455513,
+  "max_prior_difference": 0.00048075616359710693,
+  "p95_prior_difference": 7.02589750289917e-06,
+  "mean_prior_difference": 2.0422212401172146e-06,
+  "note": "Upper bound on induced neighbour-CTR change because smoothing multiplier is 20/(neighbour_count+20) <= 1. No AUC effect measured."
+}
