@@ -26,7 +26,7 @@ from ctr.experiments import EXPERIMENTS
 from ctr.features.assemble import MODES, Matrix, load_matrix, row_mask, mode_masks, feature_signature
 from ctr.models import build_model
 from ctr.models.base import ModelData
-from ctr.provenance import runtime_versions
+from ctr.provenance import runtime_versions, digest_file, digest_json
 
 __all__ = ["run_experiment", "segment_masks", "set_seed"]
 
@@ -98,6 +98,9 @@ def run_experiment(paths: PathsConfig, config: ExperimentConfig, mode: str,
                    for k, v in dict(model_cfg.params).items()},
         "blocks": list(config.blocks), "n_features": matrix.X.shape[1],
         "runtime": runtime_versions(),
+        "training_code_sha256": digest_json({
+            str(p.relative_to(Path(__file__).parent)): digest_file(p)
+            for p in [Path(__file__), *sorted((Path(__file__).parent / "models").rglob("*.py"))]}),
         "feature_signature": feature_signature(paths, mode, config.blocks, config.drop),
         "drop": list(config.drop),
         "model_config": dataclasses.asdict(model_cfg),
@@ -138,6 +141,7 @@ def main() -> None:
     parser.add_argument("--mode", choices=sorted(MODES), default="train")
     parser.add_argument("--rounds", type=int, default=None)
     parser.add_argument("--seed", type=int, default=None)
+    parser.add_argument("--device", choices=["cpu", "cuda", "mps"], help="Explicit training device; MPS is supported for neural models")
     parser.add_argument("--params-json", type=Path, help="Exact params or Optuna best JSON; overrides registry params")
     args = parser.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
@@ -148,6 +152,11 @@ def main() -> None:
             selected = json.loads(args.params_json.read_text())
             params = {**dict(config.model.params), **selected.get("params", selected)}
             config = dataclasses.replace(config, model=dataclasses.replace(config.model, params=params))
+        if args.device:
+            if args.device == "mps" and config.model.name != "neural":
+                raise ValueError("MPS is only supported for neural models")
+            config = dataclasses.replace(config, model=dataclasses.replace(
+                config.model, params={**dict(config.model.params), "device": args.device}))
         run_experiment(paths, config, args.mode, args.rounds, args.seed)
 
 

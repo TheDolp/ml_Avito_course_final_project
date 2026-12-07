@@ -66,7 +66,7 @@ class NeuralModel(BaseModel):
     def __init__(self, cfg: ModelConfig) -> None:
         super().__init__(cfg)
         self.params = {**DEFAULTS, **dict(cfg.params)}
-        self.device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+        self.device = torch.device(self.params.get("device", "cuda" if torch.cuda.is_available() else "cpu"))
         self.preprocessor = Preprocessor(self.params["bins"], self.params["min_count"],
                                          self.params["id_min_count"])
         self.store: Optional[ItemStore] = None

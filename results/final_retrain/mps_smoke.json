@@ -1,0 +1,16 @@
+{
+  "x_dcn": {
+    "batch_size": 4096,
+    "12_steps_seconds": 5.723249249975197,
+    "seconds_per_step": 0.4769374374979331,
+    "restored_cpu_max_abs_error": 1.1920928955078125e-07,
+    "finite_loss": true
+  },
+  "x_tabm": {
+    "batch_size": 1024,
+    "12_steps_seconds": 4.621683750068769,
+    "seconds_per_step": 0.3851403125057307,
+    "restored_cpu_max_abs_error": 5.960464477539063e-08,
+    "finite_loss": true
+  }
+}

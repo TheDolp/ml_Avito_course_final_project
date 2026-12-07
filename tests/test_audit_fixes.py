@@ -167,6 +167,14 @@ def test_weights_bundle_roundtrip_fresh_process_and_stale_rejection(dataset, tmp
                     '--work-dir', str(dataset.work_dir), '--val-runs', *names, '--test-runs', *names,
                     '--out', str(submission)], check=True, capture_output=True, text=True)
     for mode, split, reference in [('train', 'val', 'val_predictions.csv'), ('train_val', 'test', 'sample_submission.csv')]:
+        from ctr.weights import export_weights
+        package = tmp_path / f'weights-{split}'
+        export_weights(dataset, names, mode, submission / 'submission.json', package)
+        raw_out = tmp_path / f'raw-{split}.csv'
+        subprocess.run([sys.executable, '-m', 'ctr.score', '--weights', str(package),
+                        '--data-dir', str(dataset.data_dir), '--work-dir', str(tmp_path / 'fresh-features'),
+                        '--out', str(raw_out)], check=True, capture_output=True, text=True)
+        assert pl.read_csv(raw_out).equals(pl.read_csv(submission / reference))
         bundle = tmp_path / f'bundle-{split}'
         export_bundle(dataset, names, mode, submission / 'submission.json', bundle)
         out = tmp_path / f'fresh-{split}.csv'
