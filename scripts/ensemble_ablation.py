@@ -22,14 +22,20 @@ def members(families, seeds=3):
 
 VARIANTS = {
     'xgb_1': members(['x_xgb'], 1),
+    'tabm_1': members(['x_tabm'], 1),
+    'dcn_1': members(['x_dcn'], 1),
     'xgb_dcn_2': members(['x_xgb', 'x_dcn'], 1),
     'three_families_3': members(FAMILIES, 1),
     'xgb_3': members(['x_xgb']),
+    'tabm_3': members(['x_tabm']),
+    'dcn_3': members(['x_dcn']),
     'without_dcn_6': members(['x_xgb', 'x_tabm']),
     'without_tabm_6': members(['x_xgb', 'x_dcn']),
     'without_xgb_6': members(['x_tabm', 'x_dcn']),
     'full_9': members(FAMILIES),
 }
+VARIANTS.update({family.removeprefix('x_') + '_seed' + str(seed): [family + '_seed' + str(seed)]
+                 for family in FAMILIES for seed in [1, 2]})
 
 
 def main():
@@ -69,8 +75,17 @@ def main():
             results[name]['paired_auc_bootstrap_vs_full'] = paired_bootstrap(
                 y, blends['full_9'], blends[name], groups, n_boot=a.bootstrap, seed=42).as_dict()
         print(name, results[name]['auc'], results[name]['delta_vs_full'], flush=True)
+    seed_summary = {}
+    for family in FAMILIES:
+        values = [float(roc_auc_score(y, scores[run])) for run in members([family])]
+        seed_summary[family] = {'seeds': [42, 1, 2], 'individual_auc': values,
+                                'mean_auc': float(np.mean(values)),
+                                'sample_std_auc': float(np.std(values, ddof=1)),
+                                'min_auc': min(values), 'max_auc': max(values),
+                                'three_seed_auc': results[family.removeprefix('x_') + '_3']['auc']}
     write_json(a.out, {
         'variants': results, 'rows': len(y), 'bootstrap_repetitions': a.bootstrap,
+        'seed_summary': seed_summary,
         'bootstrap_unit': 'user_id; paired Poisson bootstrap',
         'prediction_manifest': prediction_manifest(paths, 'train', VARIANTS['full_9']),
         'val_parquet_sha256': digest_file(a.data_dir / 'val.parquet'),
