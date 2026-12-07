@@ -12,3 +12,6 @@ torch==2.9.1
 optuna==5.1.0
 matplotlib>=3.9
 jupyter>=1.0
+
+# Serialization used by the existing logistic-regression backend.
+joblib>=1.4,<2

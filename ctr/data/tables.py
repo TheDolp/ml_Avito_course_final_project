@@ -74,6 +74,9 @@ class Tables:
 def load_tables(paths: PathsConfig) -> Tables:
     """Read cached tables and embeddings, with items in embedding order."""
     import pyarrow.parquet as pq
+    from ctr.data.prepare import ensure_tables
+
+    ensure_tables(paths)
 
     impressions = pl.read_parquet(paths.cache_dir / "impressions.parquet")
     history = (pl.read_parquet(paths.cache_dir / "history.parquet")

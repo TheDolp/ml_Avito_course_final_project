@@ -38,6 +38,20 @@ def validation_labels(paths: PathsConfig) -> Tuple[np.ndarray, np.ndarray]:
     return part["clicked"].to_numpy().astype(np.int8), part["user_id"].to_numpy()
 
 
+
+def load_validation_prediction(paths, run, mode="train"):
+    ids = pl.read_parquet(paths.cache_dir / "impressions.parquet", columns=["split", "row_id"])
+    expected = ids.filter(pl.col("split") == "val")["row_id"]
+    directory = paths.run_dir / mode / run
+    actual = pl.read_parquet(directory / "val_rows.parquet")["row_id"]
+    values = np.load(directory / "val_pred.npy", allow_pickle=False)
+    if not actual.equals(expected) or values.shape != (len(expected),):
+        raise ValueError(f"{run}: validation row_id/order mismatch")
+    if not np.isfinite(values).all() or ((values < 0) | (values > 1)).any():
+        raise ValueError(f"{run}: invalid probabilities")
+    return values
+
+
 def compare_pairs(paths: PathsConfig, pairs: Sequence[Tuple[str, str]], mode: str = "train",
                   n_boot: int = 200) -> List[Dict]:
     y, users = validation_labels(paths)
@@ -49,8 +63,8 @@ def compare_pairs(paths: PathsConfig, pairs: Sequence[Tuple[str, str]], mode: st
             logger.warning("skipping %s -> %s: no predictions for %s", baseline, candidate,
                            ", ".join(missing))
             continue
-        base = np.load(paths.run_dir / mode / baseline / "val_pred.npy")
-        new = np.load(paths.run_dir / mode / candidate / "val_pred.npy")
+        base = load_validation_prediction(paths, baseline, mode)
+        new = load_validation_prediction(paths, candidate, mode)
         outcome = paired_bootstrap(y, base, new, users, n_boot=n_boot).as_dict()
         rows.append({"baseline": baseline, "candidate": candidate, **outcome})
     return rows
@@ -61,7 +75,7 @@ def blend_report(paths: PathsConfig, runs: Sequence[str], mode: str = "train") -
     y, users = validation_labels(paths)
     logits = {}
     for run in runs:
-        p = np.clip(np.load(paths.run_dir / mode / run / "val_pred.npy"), 1e-6, 1 - 1e-6)
+        p = np.clip(load_validation_prediction(paths, run, mode), 1e-6, 1 - 1e-6)
         logits[run] = np.log(p / (1 - p))
     blend = family_blend(logits)
     outcome = paired_bootstrap(y, logits[runs[0]], blend, users).as_dict()
@@ -76,11 +90,12 @@ def _save_blend(paths: PathsConfig, spec: str, mode: str) -> Dict:
     report = blend_report(paths, runs.split(","), mode)
     logits = {}
     for run in report["runs"]:
-        p = np.clip(np.load(paths.run_dir / mode / run / "val_pred.npy"), 1e-6, 1 - 1e-6)
+        p = np.clip(load_validation_prediction(paths, run, mode), 1e-6, 1 - 1e-6)
         logits[run] = np.log(p / (1 - p))
     folder = paths.run_dir / mode / name
     folder.mkdir(parents=True, exist_ok=True)
     np.save(folder / "val_pred.npy", 1.0 / (1.0 + np.exp(-family_blend(logits))))
+    pl.read_parquet(paths.run_dir / mode / report["runs"][0] / "val_rows.parquet").write_parquet(folder / "val_rows.parquet")
     report["name"] = name
     return report
 

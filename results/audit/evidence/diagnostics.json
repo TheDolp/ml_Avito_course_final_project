@@ -1,0 +1,76 @@
+{
+  "categorical_code_drift": {
+    "old_raw": [
+      "b",
+      "d",
+      "b"
+    ],
+    "old_codes": [
+      0,
+      1,
+      0
+    ],
+    "new_raw": [
+      "a",
+      "b",
+      "d",
+      "b"
+    ],
+    "new_codes": [
+      0,
+      1,
+      2,
+      1
+    ],
+    "message": "Adding a new lexicographically smaller category changes codes for existing values."
+  },
+  "own_session_knn_prior": {
+    "knn_text50_ctr": {
+      "before": 0.4761904776096344,
+      "after": 0.0
+    },
+    "knn_text200_ctr": {
+      "before": 0.4761904776096344,
+      "after": 0.0
+    },
+    "knn_image100_ctr": {
+      "before": 0.4761904776096344,
+      "after": 0.0
+    }
+  },
+  "missing_image_centring": {
+    "raw_zero": [
+      0.0,
+      0.0
+    ],
+    "centred": [
+      -0.7071067690849304,
+      -0.7071067690849304
+    ],
+    "norm": 0.9999999403953552,
+    "self_cosine": 0.9999999403953552
+  },
+  "sessions_crossing_hour": {
+    "sessions": 50125,
+    "rows": 218601
+  },
+  "future_row_tests": {
+    "blocks": [
+      "exposure",
+      "history",
+      "labels",
+      "labels_day"
+    ],
+    "cuts": [
+      2160,
+      3427
+    ],
+    "passed": true,
+    "scope": "catalogue and embeddings held fixed; knn and past_sim full-data test not run on CPU"
+  },
+  "future_label_test": {
+    "block": "labels",
+    "hour": 38,
+    "passed": true
+  }
+}

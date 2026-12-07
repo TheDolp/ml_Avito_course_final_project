@@ -105,13 +105,17 @@ def similarity_block(context: BuildContext) -> FeatureBlock:
     return FeatureBlock(columns=columns)
 
 
-def _pca(matrix: np.ndarray, components: int) -> np.ndarray:
+def _pca(matrix: np.ndarray, components: int, return_state=False):
     values = torch.from_numpy(matrix.copy()).to(device())
-    values = values - values.mean(dim=0)
+    mean = values.mean(dim=0)
+    values = values - mean
     covariance = values.T @ values / (values.shape[0] - 1)
     _, vectors = torch.linalg.eigh(covariance.double())
     basis = vectors[:, -components:].flip(1).float()
-    return (values @ basis).cpu().numpy()
+    reduced = (values @ basis).cpu().numpy()
+    if return_state:
+        return reduced, {"mean": mean.cpu().tolist(), "basis": basis.cpu().tolist()}
+    return reduced
 
 
 @register_block("content")
@@ -119,11 +123,13 @@ def content_block(context: BuildContext) -> FeatureBlock:
     tables = context.tables
     candidate = tables.row_item_index
     columns: Dict[str, np.ndarray] = {}
+    state = {}
     for prefix, matrix in (("text", tables.text), ("image", tables.image)):
-        reduced = _pca(matrix, 32)[candidate]
+        reduced, state[prefix] = _pca(matrix, 32, return_state=True)
+        reduced = reduced[candidate]
         for i in range(reduced.shape[1]):
             columns[f"{prefix}_pc{i:02d}"] = reduced[:, i].astype(np.float32)
-    return FeatureBlock(columns=columns)
+    return FeatureBlock(columns=columns, state=state)
 
 
 def _deterministic_top(scores: torch.Tensor, k: int) -> Tuple[torch.Tensor, torch.Tensor]:
@@ -243,7 +249,17 @@ def knn_block(context: BuildContext) -> FeatureBlock:
             continue
         rows = np.flatnonzero(hours == hour)
         items = candidate[rows]
-        prior = total[1] / total[0]
+        # Remove every earlier labelled impression of the current session from
+        # the smoothing prior, not only from the neighbours' pooled counts.
+        own_total = np.zeros((rows.size, 2), dtype=np.float64)
+        if hour in own:
+            pair_rows, _, pair_clicks = own[hour]
+            local = np.searchsorted(rows, pair_rows)
+            np.add.at(own_total[:, 0], local, 1.0)
+            np.add.at(own_total[:, 1], local, pair_clicks)
+        other = total.astype(np.float64) - own_total
+        prior = np.divide(other[:, 1], other[:, 0],
+                          out=np.full(rows.size, 0.095), where=other[:, 0] > 0)
         for prefix, vectors, sizes in prepared:
             # Query every item, not only those of this hour: identical batches make the
             # tie order deterministic, whatever rows happen to be present.

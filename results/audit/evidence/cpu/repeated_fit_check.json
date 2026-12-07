@@ -1,0 +1,15 @@
+{
+  "trees_baseline": 1151,
+  "trees_purged": 1057,
+  "same_trees": 1057,
+  "first_difference": null,
+  "omitted_tree_dumps": {
+    "first_tree_baseline": {
+      "sha256_canonical_json": "b7fda69968df87282644dab6cd146b37a21eda870d5b5dd2394219dc96abc08e"
+    },
+    "first_tree_purged": {
+      "sha256_canonical_json": "b7fda69968df87282644dab6cd146b37a21eda870d5b5dd2394219dc96abc08e"
+    }
+  },
+  "archive_note": "Large first-tree dumps omitted from Git copy; comparison counts preserved. Full original audit artifact remains separate."
+}

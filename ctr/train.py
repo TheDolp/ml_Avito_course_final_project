@@ -23,9 +23,10 @@ from ctr.config import ExperimentConfig, PathsConfig
 from ctr.data.tables import Tables, load_tables
 from ctr.evaluation import auc, segment_auc
 from ctr.experiments import EXPERIMENTS
-from ctr.features.assemble import MODES, Matrix, load_matrix, row_mask
+from ctr.features.assemble import MODES, Matrix, load_matrix, row_mask, mode_masks, feature_signature
 from ctr.models import build_model
 from ctr.models.base import ModelData
+from ctr.provenance import runtime_versions
 
 __all__ = ["run_experiment", "segment_masks", "set_seed"]
 
@@ -80,9 +81,7 @@ def run_experiment(paths: PathsConfig, config: ExperimentConfig, mode: str,
     set_seed(model_cfg.seed)
     matrix = load_matrix(paths, mode, config.blocks, config.drop)
     labels = matrix.meta["clicked"].fill_null(0).to_numpy().astype(np.float32)
-    fit_mask = row_mask(matrix.meta, MODES[mode].fit)
-    valid_expr = MODES[mode].valid
-    valid_mask = None if valid_expr is None else row_mask(matrix.meta, valid_expr)
+    _, fit_mask, valid_mask = mode_masks(matrix.meta, mode)
     test_mask = row_mask(matrix.meta, pl.col("split") == "test")
 
     model = build_model(model_cfg.name, model_cfg)
@@ -98,6 +97,13 @@ def run_experiment(paths: PathsConfig, config: ExperimentConfig, mode: str,
         "params": {k: (list(v) if isinstance(v, tuple) else v)
                    for k, v in dict(model_cfg.params).items()},
         "blocks": list(config.blocks), "n_features": matrix.X.shape[1],
+        "runtime": runtime_versions(),
+        "feature_signature": feature_signature(paths, mode, config.blocks, config.drop),
+        "drop": list(config.drop),
+        "model_config": dataclasses.asdict(model_cfg),
+        "fit_rows": int(fit_mask.sum()),
+        "valid_rows": 0 if valid_mask is None else int(valid_mask.sum()),
+        "effective_params": getattr(model, "params", dict(model_cfg.params)),
         "best_iteration": model.best_iteration, "seed": model_cfg.seed, "note": config.note,
     }
     np.save(out / "test_pred.npy",
@@ -110,6 +116,9 @@ def run_experiment(paths: PathsConfig, config: ExperimentConfig, mode: str,
         result["segments"] = segment_auc(y_valid, prediction,
                                          segment_masks(matrix.meta, valid_mask, fit_mask))
     model.save(out)
+    matrix.meta.filter(pl.Series(test_mask)).select("row_id").write_parquet(out / "test_rows.parquet")
+    if valid_mask is not None:
+        matrix.meta.filter(pl.Series(valid_mask)).select("row_id").write_parquet(out / "val_rows.parquet")
     importance = model.feature_importance()
     if importance:
         (out / "importance.json").write_text(json.dumps(importance, indent=1))
@@ -129,11 +138,17 @@ def main() -> None:
     parser.add_argument("--mode", choices=sorted(MODES), default="train")
     parser.add_argument("--rounds", type=int, default=None)
     parser.add_argument("--seed", type=int, default=None)
+    parser.add_argument("--params-json", type=Path, help="Exact params or Optuna best JSON; overrides registry params")
     args = parser.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     paths = PathsConfig(data_dir=args.data_dir, work_dir=args.work_dir)
     for name in args.exp:
-        run_experiment(paths, EXPERIMENTS[name], args.mode, args.rounds, args.seed)
+        config = EXPERIMENTS[name]
+        if args.params_json:
+            selected = json.loads(args.params_json.read_text())
+            params = {**dict(config.model.params), **selected.get("params", selected)}
+            config = dataclasses.replace(config, model=dataclasses.replace(config.model, params=params))
+        run_experiment(paths, config, args.mode, args.rounds, args.seed)
 
 
 if __name__ == "__main__":

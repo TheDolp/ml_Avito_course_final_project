@@ -1,0 +1,51 @@
+{
+  "scope": "data and feature invariants; no quality claim",
+  "rows": 1472537,
+  "split_rows": {
+    "val": 200000,
+    "test": 200000,
+    "train": 1072537
+  },
+  "tune_cut": 2400,
+  "original_fit_rows": 803056,
+  "fit_rows": 800347,
+  "valid_rows": 269481,
+  "purged_rows": 2709,
+  "purged_sessions": 1221,
+  "label_sources_equal_fit": true,
+  "official_split_overlaps": {
+    "row_id": {
+      "train/val": 0,
+      "train/test": 0,
+      "val/test": 0
+    },
+    "request_id": {
+      "train/val": 0,
+      "train/test": 0,
+      "val/test": 0
+    },
+    "session_id": {
+      "train/val": 0,
+      "train/test": 0,
+      "val/test": 0
+    }
+  },
+  "fixed_catalogue_codes_unchanged": true,
+  "n_features": 145,
+  "feature_signature": "da3b32151fc7f7f7dd9657db79dd1dd85131f362c0649c1ffac6cdfeae987eea",
+  "raw_sha256": {
+    "train.parquet": "b3b197c5b1b585cb059c923f3a027bcb9ba083b2045e080fa69567d5d84917d0",
+    "val.parquet": "3865a843241747529c08a7732c3f772b8b4f321026dcbd008da1701620a4cade",
+    "test.parquet": "a841cd004c037337149ee7170396d6430cded811ec62230bb20c1f8a766493c0",
+    "item_embeddings.parquet": "c3a6e7af054363d18b316a19e95a37cd4eb37a619b0923771e6bbc32e0d207e0"
+  },
+  "runtime": {
+    "numpy": "2.4.6",
+    "pandas": "3.0.2",
+    "polars": "2.2.0",
+    "pyarrow": "23.0.1",
+    "scikit-learn": "1.8.0",
+    "xgboost": "3.2.0",
+    "torch": "2.9.1"
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "variant": "h2b_plus_hour_cycle",
+  "auc": 0.6475181269337327,
+  "baseline_auc": 0.6475255996493687,
+  "logloss": 0.3034500003432845,
+  "bootstrap": {
+    "delta": -7.47271563605878e-06,
+    "ci_low": -8.791192564795158e-05,
+    "ci_high": 7.408542533826605e-05,
+    "share_positive": 0.398
+  },
+  "params": {
+    "logit": [
+      "item_ctr",
+      "item_prior_ctr",
+      "user_ctr"
+    ],
+    "log1p": [
+      "user_n",
+      "ui_shows_24h",
+      "history_count",
+      "seller_reviews",
+      "hist_item_views"
+    ],
+    "columns": [
+      "ui_clicks",
+      "hist_subcategory_share",
+      "hist_price_gap_cat",
+      "seller_is_pro",
+      "item_share_24h",
+      "hour_sin",
+      "hour_cos"
+    ],
+    "bins": {
+      "ui_minutes_since": [
+        3,
+        6,
+        31
+      ]
+    }
+  },
+  "iterations": 16,
+  "seconds": 13.791737040970474,
+  "coefficients": {
+    "ui_clicks": 0.02539878376416625,
+    "hist_subcategory_share": 0.007860775675757397,
+    "hist_price_gap_cat": -0.02451309566738571,
+    "seller_is_pro": -0.03639231836925809,
+    "item_share_24h": 0.006546415560205275,
+    "hour_sin": -0.009964278686811793,
+    "hour_cos": -0.00024359487078114446,
+    "logit_item_ctr": 0.32327741770230073,
+    "logit_item_prior_ctr": 0.004566118037994544,
+    "logit_user_ctr": 0.18064174414319079,
+    "log_user_n": -0.07480590549664425,
+    "log_ui_shows_24h": -0.02437546081998156,
+    "log_history_count": 0.12276316877331826,
+    "log_seller_reviews": -0.020169129697232824,
+    "log_hist_item_views": 0.053012980194445385,
+    "ui_minutes_since_bin-1": 0.16101667816705173,
+    "ui_minutes_since_bin0": -0.3272449397823493,
+    "ui_minutes_since_bin1": -0.1157608007017824,
+    "ui_minutes_since_bin2": -0.05220712038395322,
+    "ui_minutes_since_bin3": 0.03178687629435179,
+    "missingindicator_hist_subcategory_share": -0.042542330686016976,
+    "missingindicator_hist_price_gap_cat": -0.032704028710203385,
+    "missingindicator_log_seller_reviews": -0.014608647780242554
+  }
+}

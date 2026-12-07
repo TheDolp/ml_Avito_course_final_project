@@ -68,7 +68,8 @@ class XGBoostModel(BaseModel):
         frame = data.X.copy()
         for column in data.categorical:
             frame[column] = pd.Categorical(frame[column], categories=self.categories[column])
-        return xgb.QuantileDMatrix(frame, label=data.y, enable_categorical=True, ref=reference)
+        return xgb.QuantileDMatrix(frame, label=data.y, enable_categorical=True, ref=reference,
+                                  nthread=int(self.cfg.params.get("nthread", 6)))
 
     def fit(self, train: ModelData, valid: Optional[ModelData]) -> None:
         import xgboost as xgb
@@ -80,8 +81,9 @@ class XGBoostModel(BaseModel):
             "tree_method": "hist", "learning_rate": 0.02, "max_depth": 7,
             "min_child_weight": 50, "subsample": 0.8, "colsample_bytree": 0.6,
             "reg_lambda": 5.0, "max_cat_to_onehot": 4, "max_cat_threshold": 64,
-            "seed": self.cfg.seed, **dict(self.cfg.params),
+            "seed": self.cfg.seed, "nthread": 6, **dict(self.cfg.params),
         }
+        self.params = params
         train_matrix = self._matrix(train)
         evals = []
         callbacks = []
@@ -104,7 +106,8 @@ class XGBoostModel(BaseModel):
         frame = data.X.copy()
         for column in data.categorical:
             frame[column] = pd.Categorical(frame[column], categories=self.categories[column])
-        matrix = xgb.DMatrix(frame, enable_categorical=True)
+        matrix = xgb.DMatrix(frame, enable_categorical=True,
+                             nthread=int(self.cfg.params.get("nthread", 6)))
         return self.booster.predict(matrix, iteration_range=(0, self.best_iteration))
 
     def feature_importance(self) -> Dict[str, float]:

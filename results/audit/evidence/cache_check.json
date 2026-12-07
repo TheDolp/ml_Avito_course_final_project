@@ -1,0 +1,5 @@
+{
+  "existing_cache_reused_without_reading_inputs": true,
+  "raw_directory_exists": false,
+  "explanation": "build_blocks returned because parquet exists, without validating raw data, feature config, or source-code version."
+}

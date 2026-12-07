@@ -14,18 +14,20 @@ _LIST_COLUMNS = ("materials", "season")
 _MAX_ELEMENTS = 20
 
 
-def encode_codes(values: pl.Series) -> np.ndarray:
-    """Dense integer codes over the whole dataset; nulls become -1."""
+def encode_codes(values: pl.Series, vocabulary=None) -> np.ndarray:
+    """Use a persisted raw-value vocabulary; missing/unseen values map to -1."""
     text = values.cast(pl.String)
-    codes = text.rank(method="dense").cast(pl.Int64) - 1
-    return codes.fill_null(-1).to_numpy().astype(np.int32)
+    if vocabulary is None:
+        vocabulary = sorted(text.drop_nulls().unique().to_list())
+    return text.replace_strict(dict(zip(vocabulary, range(len(vocabulary)))),
+                               default=-1, return_dtype=pl.Int32).to_numpy()
 
 
 def _multi_hot(values: pl.Series, prefix: str) -> Dict[str, np.ndarray]:
     """Indicator columns for the most frequent elements of a ``[a,b]`` string."""
     parts = (values.fill_null("").str.strip_chars("[]").str.split(",")
              .list.eval(pl.element().filter(pl.element() != "")))
-    top = (parts.explode().drop_nulls().value_counts(sort=True)
+    top = (parts.explode().drop_nulls().value_counts().sort(["count", values.name], descending=[True, False])
            .head(_MAX_ELEMENTS).to_series(0).to_list())
     return {f"{prefix}_has_{element}": parts.list.contains(element).to_numpy().astype(np.int8)
             for element in top}
@@ -55,6 +57,7 @@ def context_block(context: BuildContext) -> FeatureBlock:
     frame = context.tables.impressions
     columns: Dict[str, np.ndarray] = {}
     categorical: List[str] = []
+    state = {"vocabularies": {}, "multi_hot_columns": {}}
 
     clothing = frame["condition_clothing"]
     columns["condition_quoted"] = clothing.fill_null("").str.starts_with('"').to_numpy().astype(
@@ -63,10 +66,14 @@ def context_block(context: BuildContext) -> FeatureBlock:
         values = frame[name]
         if name == "condition_clothing":
             values = values.str.strip_chars('"')
-        columns[name] = encode_codes(values)
+        vocabulary = sorted(values.cast(pl.String).drop_nulls().unique().to_list())
+        state["vocabularies"][name] = vocabulary
+        columns[name] = encode_codes(values, vocabulary)
         categorical.append(name)
     for name in _LIST_COLUMNS:
-        columns.update(_multi_hot(frame[name], name))
+        encoded = _multi_hot(frame[name], name)
+        state["multi_hot_columns"][name] = list(encoded)
+        columns.update(encoded)
 
     columns["price"] = frame["price"].to_numpy().astype(np.float32)
     columns["log_price"] = np.log1p(np.maximum(columns["price"], 0.0))
@@ -75,4 +82,4 @@ def context_block(context: BuildContext) -> FeatureBlock:
         columns[name] = frame[name].cast(pl.Float32).fill_null(float("nan")).to_numpy()
     for name in ("delivery_available", "seller_is_pro", "has_image"):
         columns[name] = frame[name].cast(pl.Int8).fill_null(-1).to_numpy()
-    return FeatureBlock(columns=columns, categorical=categorical)
+    return FeatureBlock(columns=columns, categorical=categorical, state=state)

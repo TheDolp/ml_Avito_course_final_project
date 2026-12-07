@@ -25,6 +25,10 @@ class ColumnScore(BaseModel):
     def predict(self, data: ModelData) -> np.ndarray:
         return data.X[self.column].fillna(self.fill).to_numpy()
 
+    def save(self, directory) -> None:
+        import json
+        (directory / "model.column.json").write_text(json.dumps({"column": self.column, "fill": self.fill}))
+
 
 @register_model("logreg")
 class LogisticModel(BaseModel):
@@ -81,6 +85,11 @@ class LogisticModel(BaseModel):
 
     def predict(self, data: ModelData) -> np.ndarray:
         return self.pipeline.predict_proba(self._design(data.X))[:, 1]
+
+    def save(self, directory) -> None:
+        import joblib
+        joblib.dump({"pipeline": self.pipeline, "levels": self.levels,
+                     "params": self.params}, directory / "model.joblib")
 
     def feature_importance(self) -> Dict[str, float]:
         names: List[str] = list(self.pipeline[:-1].get_feature_names_out())

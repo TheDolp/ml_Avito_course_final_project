@@ -1,0 +1,34 @@
+{
+  "unknown_categories": {
+    "category": 0,
+    "subcategory": 0,
+    "product_kind": 0,
+    "clothing_kind": 0,
+    "listing_kind": 0,
+    "sale_kind": 0,
+    "condition_clothing": 0,
+    "condition_furniture": 0,
+    "color": 0,
+    "availability": 0,
+    "shoe_size": 0,
+    "size": 0,
+    "brand": 450,
+    "audience": 0,
+    "shoe_kind_women": 0,
+    "shoe_kind_men": 0,
+    "bag_kind": 0,
+    "material": 0,
+    "product_type": 0,
+    "materials": 194,
+    "lighting_kind": 0,
+    "season": 0,
+    "condition": 0
+  },
+  "changed_numeric_rows": {
+    "price_gap_subcat": 1472537,
+    "price_rank_subcat": 1470265,
+    "price_gap_brand": 1355360,
+    "price_gap_condition": 1471169
+  },
+  "catalogue_items": 120030
+}

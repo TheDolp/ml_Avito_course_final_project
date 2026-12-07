@@ -22,6 +22,8 @@ import polars as pl
 
 from ctr.config import PathsConfig
 from ctr.data.tables import load_tables
+from ctr.data.prepare import ensure_tables
+from ctr.provenance import PIPELINE_VERSION, digest_file, digest_json, row_digest, read_json, write_json
 from ctr.features import (context, exposure, history, labels, sequences,  # noqa: F401
                           similarity, simtier)
 from ctr.features.registry import BLOCKS, BuildContext, time_blocks
@@ -58,6 +60,25 @@ def row_mask(frame: pl.DataFrame, expression: pl.Expr) -> np.ndarray:
     return frame.select(expression).to_series().to_numpy()
 
 
+def purged_temporal_masks(frame: pl.DataFrame, cut: int, eligible=None):
+    """Keep the right holdout intact; remove crossing sessions from left fit."""
+    eligible = np.ones(frame.height, dtype=bool) if eligible is None else eligible
+    left = eligible & (frame["ts"].to_numpy() < cut)
+    right = eligible & (frame["ts"].to_numpy() >= cut)
+    crossing = frame.filter(pl.Series(right))["session_id"].unique()
+    left &= ~frame["session_id"].is_in(crossing.implode()).to_numpy()
+    return left, right
+
+
+def mode_masks(frame: pl.DataFrame, mode: str):
+    cfg = MODES[mode]
+    if mode == "tune":
+        fit, valid = purged_temporal_masks(frame, _TUNE_CUT, row_mask(frame, _IS_TRAIN))
+        return fit.copy(), fit, valid
+    return (row_mask(frame, cfg.labelled), row_mask(frame, cfg.fit),
+            None if cfg.valid is None else row_mask(frame, cfg.valid))
+
+
 @dataclass(frozen=True)
 class Matrix:
     X: pd.DataFrame
@@ -71,22 +92,53 @@ def _block_path(paths: PathsConfig, mode: str, name: str) -> Path:
 
 def build_blocks(paths: PathsConfig, mode: str, names: Sequence[str],
                  overwrite: bool = False) -> None:
-    missing = [n for n in names if overwrite or not _block_path(paths, mode, n).exists()]
+    prepared = ensure_tables(paths)
+    rows = pl.read_parquet(paths.cache_dir / "impressions.parquet", columns=["row_id"])["row_id"]
+    if rows.n_unique() != len(rows):
+        raise ValueError("Prepared row_id values must be unique")
+    signature = {"pipeline_version": PIPELINE_VERSION, "prepared": prepared,
+                 "mode": mode, "tune_cut": _TUNE_CUT, "row_sha256": row_digest(rows)}
+    missing = []
+    for name in names:
+        target = _block_path(paths, mode, name)
+        manifest = read_json(target.with_suffix(".manifest.json"))
+        cats = target.with_suffix(".json")
+        if (overwrite or not target.exists() or not cats.exists() or not manifest
+                or not target.with_suffix(".state.json").exists()
+                or manifest.get("state_sha256") != digest_file(target.with_suffix(".state.json"))
+                or manifest.get("input") != signature
+                or manifest.get("data_sha256") != digest_file(target)
+                or manifest.get("categorical_sha256") != digest_file(cats)):
+            missing.append(name)
     if not missing:
         return
     tables = load_tables(paths)
-    labelled = row_mask(tables.impressions, MODES[mode].labelled)
-    build_context = BuildContext(tables=tables, labelled=labelled,
-                                 blocks=time_blocks(tables))
+    labelled, _, _ = mode_masks(tables.impressions, mode)
+    build_context = BuildContext(tables=tables, labelled=labelled, blocks=time_blocks(tables))
     (paths.feature_dir / mode).mkdir(parents=True, exist_ok=True)
     for name in missing:
         started = time.time()
         block = BLOCKS[name](build_context)
         target = _block_path(paths, mode, name)
-        pl.DataFrame(block.columns).write_parquet(target)
+        frame = pl.DataFrame(block.columns)
+        if frame.height != len(rows):
+            raise ValueError(f"{name}: feature rows do not match prepared row_id")
+        frame.write_parquet(target)
         target.with_suffix(".json").write_text(json.dumps(block.categorical))
+        write_json(target.with_suffix(".state.json"), block.state)
+        write_json(target.with_suffix(".manifest.json"), {
+            "input": signature, "data_sha256": digest_file(target),
+            "categorical_sha256": digest_file(target.with_suffix(".json")),
+            "columns": frame.columns, "rows": frame.height,
+            "state_sha256": digest_file(target.with_suffix(".state.json")),
+        })
         logger.info("block %s/%s: %d columns in %.1fs", mode, name, len(block.columns),
                     time.time() - started)
+
+
+def feature_signature(paths: PathsConfig, mode: str, names: Sequence[str], drop=()) -> str:
+    return digest_json({"order": list(names), "blocks": {n: read_json(_block_path(paths, mode, n).with_suffix(".manifest.json"))
+                                   for n in names}, "drop": list(drop)})
 
 
 def load_matrix(paths: PathsConfig, mode: str, names: Sequence[str],
@@ -105,6 +157,11 @@ def load_matrix(paths: PathsConfig, mode: str, names: Sequence[str],
     meta = pl.read_parquet(paths.cache_dir / "impressions.parquet",
                            columns=["row_id", "split", "user_id", "item_id", "session_id",
                                     "category", "clicked", "ts", "history_count"])
+    expected_rows = row_digest(meta["row_id"])
+    for name in names:
+        manifest = read_json(_block_path(paths, mode, name).with_suffix(".manifest.json"))
+        if manifest["input"]["row_sha256"] != expected_rows or manifest["rows"] != meta.height:
+            raise ValueError(f"{name}: row_id alignment mismatch")
     frame = pd.DataFrame({c: table[c].to_numpy() for c in table.columns})
     return Matrix(X=frame, categorical=categorical, meta=meta)
 

@@ -1,0 +1,155 @@
+{
+  "protocol": {
+    "fit_rows": 98117,
+    "evaluation_rows": 100291,
+    "cut": 3504,
+    "purged_sessions": 736,
+    "selection": "weight maximizes early AUC; fixed logistic C=1; late evaluation only",
+    "limitation": "base models selected on full val; diagnostic holdout for meta-model only; reconstructed rounded logits; no per-member predictions available"
+  },
+  "input_logit_correlation": 0.9963127993291278,
+  "blend_grid": [
+    {
+      "nine_weight": 0.0,
+      "fit_auc": 0.6616852902310151
+    },
+    {
+      "nine_weight": 0.1,
+      "fit_auc": 0.6617235523300116
+    },
+    {
+      "nine_weight": 0.2,
+      "fit_auc": 0.6617810376577056
+    },
+    {
+      "nine_weight": 0.30000000000000004,
+      "fit_auc": 0.6618332824492258
+    },
+    {
+      "nine_weight": 0.4,
+      "fit_auc": 0.6618667845332951
+    },
+    {
+      "nine_weight": 0.5,
+      "fit_auc": 0.6618978471394498
+    },
+    {
+      "nine_weight": 0.6000000000000001,
+      "fit_auc": 0.6619223227984117
+    },
+    {
+      "nine_weight": 0.7000000000000001,
+      "fit_auc": 0.6619443411383233
+    },
+    {
+      "nine_weight": 0.8,
+      "fit_auc": 0.6619514704560324
+    },
+    {
+      "nine_weight": 0.9,
+      "fit_auc": 0.661935888008367
+    },
+    {
+      "nine_weight": 1.0,
+      "fit_auc": 0.6619115865978276
+    }
+  ],
+  "chosen_nine_weight": 0.8,
+  "params": {
+    "nine": {
+      "slope": 1.0070087430247818,
+      "intercept": 0.03620979600318129
+    },
+    "two": {
+      "slope": 1.0019123675719046,
+      "intercept": 0.030086092175919066
+    },
+    "blend": {
+      "slope": 1.0072213940736365,
+      "intercept": 0.037742536305700715
+    },
+    "stack": {
+      "C": 1,
+      "raw_logit_coefficients": [
+        0.5027310498186167,
+        0.50281951729664
+      ],
+      "intercept": 0.035899067410451124,
+      "scaler_mean": [
+        -2.417345810183068,
+        -2.42098902359668
+      ],
+      "scaler_scale": [
+        0.6808345502736551,
+        0.6740635869511832
+      ]
+    }
+  },
+  "results": {
+    "nine": {
+      "auc": 0.6604220780016413,
+      "logloss": 0.2985859165173575,
+      "brier": 0.08301817618943264,
+      "auc_vs_nine": {
+        "delta": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "share_positive": 0.0
+      },
+      "logloss_vs_nine": {
+        "delta": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      }
+    },
+    "two": {
+      "auc": 0.6597817480120535,
+      "logloss": 0.2988596984491627,
+      "brier": 0.08311491074759315,
+      "auc_vs_nine": {
+        "delta": -0.0006403299895878511,
+        "ci_low": -0.0011382131974074366,
+        "ci_high": -0.00014244211470330626,
+        "share_positive": 0.002
+      },
+      "logloss_vs_nine": {
+        "delta": 0.000273781931805152,
+        "ci_low": 0.00016838146137762827,
+        "ci_high": 0.00037742343202436766
+      }
+    },
+    "blend": {
+      "auc": 0.6603870375173144,
+      "logloss": 0.2986211807694918,
+      "brier": 0.08303241467055365,
+      "auc_vs_nine": {
+        "delta": -3.50404843268981e-05,
+        "ci_low": -0.00013871319736002418,
+        "ci_high": 6.287902538122942e-05,
+        "share_positive": 0.237
+      },
+      "logloss_vs_nine": {
+        "delta": 3.526425213423395e-05,
+        "ci_low": 1.5161611251855058e-05,
+        "ci_high": 5.562067099287528e-05
+      }
+    },
+    "stack": {
+      "auc": 0.6602291743179567,
+      "logloss": 0.2986923424875073,
+      "brier": 0.08305867334229944,
+      "auc_vs_nine": {
+        "delta": -0.00019290368368463096,
+        "ci_low": -0.0004457808812984021,
+        "ci_high": 5.2738944728766756e-05,
+        "share_positive": 0.048
+      },
+      "logloss_vs_nine": {
+        "delta": 0.00010642597014974248,
+        "ci_low": 5.4703682640461344e-05,
+        "ci_high": 0.00015797931533115874
+      }
+    }
+  },
+  "seconds": 32.34146562498063
+}

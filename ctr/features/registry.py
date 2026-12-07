@@ -40,6 +40,7 @@ class BuildContext:
 class FeatureBlock:
     columns: Dict[str, np.ndarray]
     categorical: List[str] = field(default_factory=list)
+    state: dict = field(default_factory=dict)
 
 
 BlockFunction = Callable[[BuildContext], FeatureBlock]

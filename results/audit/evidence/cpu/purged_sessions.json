@@ -1,0 +1,42 @@
+{
+  "variant": "purged_sessions",
+  "train_rows": 800347,
+  "inner_rows": 269481,
+  "rounds": 789,
+  "tune_auc": 0.6509632260586279,
+  "final": {
+    "1.0": {
+      "auc": 0.6526096485204325,
+      "logloss": 0.302496999502182,
+      "rounds": 789
+    },
+    "1.15": {
+      "auc": 0.6527168427426241,
+      "logloss": 0.30248838663101196,
+      "rounds": 907
+    },
+    "1.3400899859685862": {
+      "auc": 0.6527542570968932,
+      "logloss": 0.30248674750328064,
+      "rounds": 1057
+    }
+  },
+  "seconds": 775.9912901250063,
+  "params": {
+    "objective": "binary:logistic",
+    "eval_metric": "auc",
+    "device": "cpu",
+    "tree_method": "hist",
+    "learning_rate": 0.02,
+    "max_depth": 7,
+    "min_child_weight": 50,
+    "subsample": 0.8,
+    "colsample_bytree": 0.6,
+    "reg_lambda": 5.0,
+    "max_cat_to_onehot": 4,
+    "max_cat_threshold": 64,
+    "seed": 42,
+    "nthread": 6
+  },
+  "n_features": 145
+}

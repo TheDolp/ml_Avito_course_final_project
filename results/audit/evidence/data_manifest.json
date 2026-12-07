@@ -1,0 +1,18 @@
+{
+  "train": {
+    "bytes": 150861292,
+    "sha256": "b3b197c5b1b585cb059c923f3a027bcb9ba083b2045e080fa69567d5d84917d0"
+  },
+  "val": {
+    "bytes": 26631127,
+    "sha256": "3865a843241747529c08a7732c3f772b8b4f321026dcbd008da1701620a4cade"
+  },
+  "test": {
+    "bytes": 27025230,
+    "sha256": "a841cd004c037337149ee7170396d6430cded811ec62230bb20c1f8a766493c0"
+  },
+  "item_embeddings": {
+    "bytes": 225476544,
+    "sha256": "c3a6e7af054363d18b316a19e95a37cd4eb37a619b0923771e6bbc32e0d207e0"
+  }
+}

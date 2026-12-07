@@ -16,8 +16,7 @@ from typing import Optional, Tuple
 
 import polars as pl
 
-from ctr.config import PathsConfig
-from ctr.experiments import EXPERIMENTS
+from ctr.config import PathsConfig, ModelConfig, ExperimentConfig
 from ctr.train import run_experiment
 
 __all__ = ["parse_run", "final_rounds"]
@@ -48,17 +47,27 @@ def main() -> None:
     parser.add_argument("--data-dir", type=Path, required=True)
     parser.add_argument("--work-dir", type=Path, default=Path("work"))
     parser.add_argument("--runs", nargs="+", required=True)
-    # Rounds grew almost in proportion to rows in the day0 rehearsal (593 -> 1023 for
-    # twice the rows); train+val has 1.19 times the rows of train.
+    # Fixed refit heuristic. The rehearsal changes both volume and recency;
+    # it does not identify a causal freshness effect or the optimal test rounds.
     parser.add_argument("--gbdt-scale", type=float, default=1.15)
     args = parser.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     paths = PathsConfig(data_dir=args.data_dir, work_dir=args.work_dir)
+    from ctr.features.assemble import build_blocks, feature_signature
     for run in args.runs:
         experiment, seed = parse_run(run)
+        result = json.loads((paths.run_dir / "train" / run / "result.json").read_text())
+        if "model_config" not in result:
+            raise ValueError(f"{run}: legacy run has no exact config/provenance; retrain first")
+        build_blocks(paths, "train", result["blocks"])
+        if feature_signature(paths, "train", result["blocks"], result.get("drop", [])) != result.get("feature_signature"):
+            raise ValueError(f"{run}: selection run used different features; retrain first")
         rounds = final_rounds(paths, run, args.gbdt_scale)
         logger.info("final fit of %s with %d rounds", run, rounds)
-        run_experiment(paths, EXPERIMENTS[experiment], "train_val", rounds=rounds, seed=seed)
+        config = ExperimentConfig(experiment, ModelConfig(**result["model_config"]),
+                                  tuple(result["blocks"]), result.get("note", ""),
+                                  tuple(result.get("drop", [])))
+        run_experiment(paths, config, "train_val", rounds=rounds, seed=seed)
 
 
 if __name__ == "__main__":
